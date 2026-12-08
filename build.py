@@ -6,15 +6,15 @@ import pathlib
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).parent
-# プレビュー公開(GitHub Pages等)では MIJAPAN_NOINDEX=1 で検索避け。本番(mi-japan.net)は未指定で付かない
+# プレビュー公開(GitHub Pages等)では MIJAPAN_NOINDEX=1 で検索避け。本番(mijapan-jinzai.com)は未指定で付かない
 NOINDEX = '<meta name="robots" content="noindex,nofollow">\n' if os.environ.get("MIJAPAN_NOINDEX") else ""
 SITE = "株式会社エムアイジャパン"
 SITE_EN = "MI JAPAN Co., Ltd."
 TEL = "0276-56-9068"
 TEL_RAW = "0276569068"
 HOURS = "平日 9:00-18:00"
-MAIL = "info@mi-japan.net"
-FORM_ENDPOINT = "https://formsubmit.co/info@mi-japan.net"  # ※メール開設後に有効化
+MAIL = "info@mijapan-jinzai.com"
+FORM_ENDPOINT = "https://formsubmit.co/info@mijapan-jinzai.com"  # ※メール開設後に有効化
 LICENSE_INTRO = "有料職業紹介事業 許可番号 10-ユ-300568"
 LICENSE_SUPPORT = "登録支援機関 登録番号 26登-013978"
 ADDR = "〒374-0016　群馬県館林市松原1丁目9番地1　黒沢第2ビル301"
@@ -661,7 +661,7 @@ def build_contact() -> None:
   </div>
   <form class="ct-form reveal" action="{FORM_ENDPOINT}" method="POST">
     <input type="hidden" name="_subject" value="【HP】お問い合わせ">
-    <input type="hidden" name="_next" value="https://mi-japan.net/thanks.html">
+    <input type="hidden" name="_next" value="https://mijapan-jinzai.com/thanks.html">
     <input type="hidden" name="_template" value="table">
     <input type="text" name="_honey" style="display:none">
     <div class="fld"><label>貴社名<span class="req">必須</span></label><input type="text" name="会社名" required></div>
