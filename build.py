@@ -14,7 +14,26 @@ TEL = "0276-56-9068"
 TEL_RAW = "0276569068"
 HOURS = "平日 9:00-18:00"
 MAIL = "info@mijapan-jinzai.com"
-FORM_ENDPOINT = "https://formsubmit.co/info@mijapan-jinzai.com"  # ※メール開設後に有効化
+FORM_ENDPOINT = "https://formsubmit.co/info@mijapan-jinzai.com"  # 旧(未使用)。現行はWP内ハンドラ /wp-json/claude/v1/contact
+CONTACT_JS = r"""<script>
+(function(){
+  var f=document.getElementById('ct-form');if(!f)return;
+  var err=document.getElementById('ct-err'),btn=document.getElementById('ct-submit');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.textContent='';err.classList.remove('show');
+    if(!f.company.value.trim()||!f.name.value.trim()||!f.tel.value.trim()||!f.email.value.trim()){
+      err.textContent='必須項目（貴社名・ご担当者名・電話番号・メールアドレス）をご入力ください。';err.classList.add('show');return;}
+    btn.disabled=true;var label=btn.textContent;btn.textContent='送信中…';
+    fetch('/wp-json/claude/v1/contact',{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().catch(function(){return{ok:r.ok};});})
+      .then(function(j){
+        if(j&&j.ok){(window.dataLayer=window.dataLayer||[]).push({event:'form_submit',form_type:'contact'});location.href='/thanks/';}
+        else{throw 0;}
+      })
+      .catch(function(){btn.disabled=false;btn.textContent=label;err.textContent='送信に失敗しました。お手数ですがお電話（0276-56-9068）でもご連絡いただけます。';err.classList.add('show');});
+  });
+})();
+</script>"""
 LICENSE_INTRO = "有料職業紹介事業 許可番号 10-ユ-300568"
 LICENSE_SUPPORT = "登録支援機関 登録番号 26登-013978"
 ADDR = "〒374-0016　群馬県館林市松原1丁目9番地1　黒沢第2ビル301"
@@ -658,28 +677,27 @@ def build_contact() -> None:
       <span class="h">{HOURS}</span>
     </div>
   </div>
-  <form class="ct-form reveal" action="{FORM_ENDPOINT}" method="POST">
-    <input type="hidden" name="_subject" value="【HP】お問い合わせ">
-    <input type="hidden" name="_next" value="https://mijapan-jinzai.com/thanks/">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" style="display:none">
-    <div class="fld"><label>貴社名<span class="req">必須</span></label><input type="text" name="会社名" required></div>
+  <form class="ct-form reveal" id="ct-form" method="POST" novalidate>
+    <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="fld"><label>貴社名<span class="req">必須</span></label><input type="text" name="company" required></div>
     <div class="fld2">
-      <div class="fld"><label>ご担当者名<span class="req">必須</span></label><input type="text" name="お名前" required></div>
-      <div class="fld"><label>電話番号<span class="req">必須</span></label><input type="tel" name="電話番号" required></div>
+      <div class="fld"><label>ご担当者名<span class="req">必須</span></label><input type="text" name="name" required></div>
+      <div class="fld"><label>電話番号<span class="req">必須</span></label><input type="tel" name="tel" required></div>
     </div>
     <div class="fld"><label>メールアドレス<span class="req">必須</span></label><input type="email" name="email" required></div>
     <div class="fld2">
       <div class="fld"><label>ご相談の種類<span class="opt">任意</span></label>
-        <select name="ご相談の種類"><option value="">選択してください</option><option>人材紹介について</option><option>特定技能・登録支援について</option><option>その他</option></select></div>
+        <select name="type"><option value="">選択してください</option><option>人材紹介について</option><option>特定技能・登録支援について</option><option>その他</option></select></div>
       <div class="fld"><label>採用予定人数<span class="opt">任意</span></label>
-        <select name="採用予定人数"><option value="">選択してください</option><option>1名</option><option>2〜3名</option><option>4〜9名</option><option>10名以上</option><option>未定・相談したい</option></select></div>
+        <select name="count"><option value="">選択してください</option><option>1名</option><option>2〜3名</option><option>4〜9名</option><option>10名以上</option><option>未定・相談したい</option></select></div>
     </div>
-    <div class="fld"><label>お問い合わせ内容<span class="opt">任意</span></label><textarea name="お問い合わせ内容" rows="5" placeholder="例）夜勤に入れる方を3名探しています。制度のことがよく分からないので、まず話を聞きたいです。"></textarea></div>
+    <div class="fld"><label>お問い合わせ内容<span class="opt">任意</span></label><textarea name="message" rows="5" placeholder="例）夜勤に入れる方を3名探しています。制度のことがよく分からないので、まず話を聞きたいです。"></textarea></div>
     <p class="privacy"><a href="privacy.html">プライバシーポリシー</a>に同意のうえ、送信してください。</p>
-    <button type="submit" class="ct-submit">この内容で送信する</button>
+    <p class="ct-err" id="ct-err" role="alert"></p>
+    <button type="submit" class="ct-submit" id="ct-submit">この内容で送信する</button>
     <p class="form-note">しつこい営業は一切いたしません。ご相談だけでも歓迎しております。</p>
   </form>
+  {CONTACT_JS}
 </div></section>
 """
     page("contact.html", f"お問い合わせ｜{SITE}",
@@ -1045,6 +1063,8 @@ a.pg:hover{border-color:var(--cyan);color:var(--cyan-d);transform:translateY(-2p
 .ct-submit{width:100%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--cyan),var(--cyan-d));color:#fff;font-size:17px;font-weight:900;font-family:var(--font);padding:17px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(23,169,219,.6);transition:.2s}
 .ct-submit:hover{transform:translateY(-2px)}
 .form-note{text-align:center;font-size:11.5px;color:var(--mute);margin-top:12px}
+.ct-err{display:none;color:#d94141;font-size:13px;font-weight:700;text-align:center;margin:0 0 12px}
+.ct-err.show{display:block}
 
 /* thanks */
 .thanks{padding:140px 20px 100px;text-align:center}

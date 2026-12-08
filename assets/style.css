@@ -321,6 +321,8 @@ a.pg:hover{border-color:var(--cyan);color:var(--cyan-d);transform:translateY(-2p
 .ct-submit{width:100%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--cyan),var(--cyan-d));color:#fff;font-size:17px;font-weight:900;font-family:var(--font);padding:17px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(23,169,219,.6);transition:.2s}
 .ct-submit:hover{transform:translateY(-2px)}
 .form-note{text-align:center;font-size:11.5px;color:var(--mute);margin-top:12px}
+.ct-err{display:none;color:#d94141;font-size:13px;font-weight:700;text-align:center;margin:0 0 12px}
+.ct-err.show{display:block}
 
 /* thanks */
 .thanks{padding:140px 20px 100px;text-align:center}
