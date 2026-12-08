@@ -260,7 +260,6 @@ def page(path: str, title: str, desc: str, body: str, active: str, depth: int = 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="{pre}assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{pre}assets/favicon-32.png">
 <link rel="apple-touch-icon" href="{pre}assets/favicon-180.png">
 <meta property="og:title" content="{title}">
@@ -270,7 +269,7 @@ def page(path: str, title: str, desc: str, body: str, active: str, depth: int = 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}assets/style.css">
+<style>{CSS}</style>
 </head>
 <body{bodycls}>
 {GTM_NOSCRIPT}
@@ -284,7 +283,7 @@ def page(path: str, title: str, desc: str, body: str, active: str, depth: int = 
   <a href="tel:{TEL_RAW}" class="mb-tel">電話</a>
   <a href="{pre}contact.html" class="mb-form">お問い合わせ</a>
 </div>
-<script src="{pre}assets/app.js"></script>
+<script>{APP_JS}</script>
 </body>
 </html>"""
     out = ROOT / path
@@ -661,7 +660,7 @@ def build_contact() -> None:
   </div>
   <form class="ct-form reveal" action="{FORM_ENDPOINT}" method="POST">
     <input type="hidden" name="_subject" value="【HP】お問い合わせ">
-    <input type="hidden" name="_next" value="https://mijapan-jinzai.com/thanks.html">
+    <input type="hidden" name="_next" value="https://mijapan-jinzai.com/thanks/">
     <input type="hidden" name="_template" value="table">
     <input type="text" name="_honey" style="display:none">
     <div class="fld"><label>貴社名<span class="req">必須</span></label><input type="text" name="会社名" required></div>

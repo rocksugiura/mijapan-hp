@@ -1,0 +1,21 @@
+{
+  "site": "mijapan",
+  "type": "corporate",
+  "default_mode": "standalone",
+  "status": "draft",
+  "favicon": "assets/favicon-180.png",
+  "pages": [
+    {"file": "index.html",    "slug": "home",     "front_page": true},
+    {"file": "services.html", "slug": "services"},
+    {"file": "works.html",    "slug": "works"},
+    {"file": "company.html",  "slug": "company"},
+    {"file": "column/index.html", "slug": "column"},
+    {"file": "contact.html",  "slug": "contact"},
+    {"file": "privacy.html",  "slug": "privacy"},
+    {"file": "thanks.html",   "slug": "thanks", "noindex": true},
+    {"file": "column/tokutei-vs-ginojisshu.html", "slug": "tokutei-vs-ginojisshu", "parent": "column"},
+    {"file": "column/mibunkei-merit.html",        "slug": "mibunkei-merit",        "parent": "column"},
+    {"file": "column/ukeire-flow.html",           "slug": "ukeire-flow",           "parent": "column"}
+  ],
+  "menu": {"name": "Primary", "items": ["home", "services", "works", "company", "column", "contact"]}
+}
